@@ -33,8 +33,9 @@ export const ZAI_TEST_MODEL = 'glm-5.2';
 export const DEFAULT_OPENROUTER_PRIMARY_MODEL = 'deepseek/deepseek-v4.1-flash';
 export const DEFAULT_OPENROUTER_SECONDARY_MODEL = 'deepseek/deepseek-v4.1-flash';
 
-export const OPENROUTER_MODEL_OPTIONS: AiModelOption[
-] = [
+// USD per million tokens. Base prices from OpenRouter's model catalog
+// (checked 2026-12-09); provider and context-length pricing can differ.
+export const OPENROUTER_MODEL_OPTIONS: AiModelOption[] = [
   // Intelligence scores below follow the Artificial Analysis Intelligence Index v4.3.2 scale
   // (10-eval composite; the leader now scores 58, so scores are not comparable 1:1 with the
   // older 60s-scale figures quoted in the v4.1 comments).
@@ -49,8 +50,7 @@ export const OPENROUTER_MODEL_OPTIONS: AiModelOption[
   { value: 'xiaomi/mimo-v2.6-pro', label: 'xiaomi/mimo-v2.6-pro', intelligence: 46, inputPrice: 0.435, outputPrice: 0.87, supportsVision: true },
   // OpenRouter marks reasoning mandatory (default high) even though xAI docs
   // describe it as switchable, so the flag stays until a disable succeeds.
-  // Note 2x long-context pricing on prompts >= 200k tokens.
-  { value: 'x-ai/grok-4.7', label: 'x-ai/grok-4.7', intelligence: 46, inputPrice: 1.60, outputPrice: 4.80, requiresReasoning: true, supportsVision: true },
+  { value: 'x-ai/grok-4.7', label: 'x-ai/grok-4.7', intelligence: 46, inputPrice: 2, outputPrice: 6, requiresReasoning: true, supportsVision: true },
   // First Haiku with adjustable effort, and by far the strongest option under $1/M.
   // Thinking is adaptive but CAN be disabled, so it takes no requiresReasoning flag -
   // the opposite of its Opus 5.5 sibling, which rejects the disable outright.
@@ -59,15 +59,13 @@ export const OPENROUTER_MODEL_OPTIONS: AiModelOption[
   // Like its full-size sibling, the Flash variant uses forced thinking - Z.ai
   // rejects `thinking.type: 'disabled'` for both, which surfaces on OpenRouter
   // as a rejected `reasoning: { effort: 'none' }`.
-  { value: 'z-ai/glm-5.3-flash', label: 'z-ai/glm-5.3-flash', intelligence: 42, inputPrice: 0.15, outputPrice: 0.50, requiresReasoning: true, supportsVision: true }, // v4.1: 59.5
-  // Introductory price expires Dec 31, 2026 - list becomes $1.50/$7.50 on Jan 1, 2027.
-  { value: 'google/gemini-3.8-flash', label: 'google/gemini-3.8-flash', intelligence: 41.2, inputPrice: 0.75, outputPrice: 3.75, requiresReasoning: true, supportsVision: true },
+  { value: 'z-ai/glm-5.3-flash', label: 'z-ai/glm-5.3-flash', intelligence: 42, inputPrice: 0.042, outputPrice: 0.184, requiresReasoning: true, supportsVision: true }, // v4.1: 59.5
+  { value: 'google/gemini-3.8-flash', label: 'google/gemini-3.8-flash', intelligence: 41.2, inputPrice: 0.825, outputPrice: 4.125, requiresReasoning: true, supportsVision: true },
   // Production successor to both retired DeepSeek endpoints (legacy aliases
   // route to it): native vision input plus optional thinking (low/high/max),
   // so reasoning stays switchable and no flag is needed.
-  { value: 'deepseek/deepseek-v4.1-flash', label: 'deepseek/deepseek-v4.1-flash', intelligence: 39.5, inputPrice: 0.15, outputPrice: 0.60, supportsVision: true },
-  // Cheapest production option, so it is the automatic vision fallback while its
-  // reasoning stays opt-in via the `reasoning enabled` boolean.
+  { value: 'deepseek/deepseek-v4.1-flash', label: 'deepseek/deepseek-v4.1-flash', intelligence: 39.5, inputPrice: 0.0019, outputPrice: 0.50, supportsVision: true },
+  // Reasoning is opt-in via the `reasoning enabled` boolean.
   { value: 'xiaomi/mimo-v2.6-flash', label: 'xiaomi/mimo-v2.6-flash', intelligence: 38, inputPrice: 0.14, outputPrice: 0.28, supportsVision: true },
 ];
 
