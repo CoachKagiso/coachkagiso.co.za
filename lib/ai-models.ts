@@ -27,6 +27,8 @@ export type AiModelOption = {
    * request rather than as a model that simply performs badly.
    */
   experimental?: boolean;
+  /** Eligible for manual selection while dashboard workflows are being tested. */
+  trial?: boolean;
 };
 
 export const ZAI_TEST_MODEL = 'glm-5.2';
@@ -48,9 +50,6 @@ export const OPENROUTER_MODEL_OPTIONS: AiModelOption[] = [
   // Single Xiaomi provider on OpenRouter - launch-week throughput was volatile,
   // so treat availability as less proven than the price implies.
   { value: 'xiaomi/mimo-v2.6-pro', label: 'xiaomi/mimo-v2.6-pro', intelligence: 46, inputPrice: 0.435, outputPrice: 0.87, supportsVision: true },
-  // OpenRouter marks reasoning mandatory (default high) even though xAI docs
-  // describe it as switchable, so the flag stays until a disable succeeds.
-  { value: 'x-ai/grok-4.7', label: 'x-ai/grok-4.7', intelligence: 46, inputPrice: 2, outputPrice: 6, requiresReasoning: true, supportsVision: true },
   // First Haiku with adjustable effort, and by far the strongest option under $1/M.
   // Thinking is adaptive but CAN be disabled, so it takes no requiresReasoning flag -
   // the opposite of its Opus 5.5 sibling, which rejects the disable outright.
@@ -67,6 +66,9 @@ export const OPENROUTER_MODEL_OPTIONS: AiModelOption[] = [
   { value: 'deepseek/deepseek-v4.1-flash', label: 'deepseek/deepseek-v4.1-flash', intelligence: 39.5, inputPrice: 0.0019, outputPrice: 0.50, supportsVision: true },
   // Reasoning is opt-in via the `reasoning enabled` boolean.
   { value: 'xiaomi/mimo-v2.6-flash', label: 'xiaomi/mimo-v2.6-flash', intelligence: 38, inputPrice: 0.14, outputPrice: 0.28, supportsVision: true },
+  { value: 'deepseek/deepseek-v4.1-flash-1017', label: 'deepseek/deepseek-v4.1-flash-1017', inputPrice: 0.0019, outputPrice: 0.33, supportsVision: true, trial: true },
+  { value: 'openai/gpt-6.2-sol', label: 'openai/gpt-6.2-sol', inputPrice: 2, outputPrice: 10, supportsVision: true, trial: true },
+  { value: 'google/gemini-4-hydrogen', label: 'google/gemini-4-hydrogen', inputPrice: 1.5, outputPrice: 7.5, supportsVision: true, requiresReasoning: true, trial: true },
 ];
 
 const openRouterModelValues = new Set(OPENROUTER_MODEL_OPTIONS.map((option) => option.value));
@@ -101,7 +103,7 @@ export function modelSupportsVision(model: unknown) {
  * when explicitly selected.
  */
 export function getFallbackVisionModel() {
-  const visionModels = OPENROUTER_MODEL_OPTIONS.filter((option) => option.supportsVision);
+  const visionModels = OPENROUTER_MODEL_OPTIONS.filter((option) => option.supportsVision && !option.trial);
   // Experimental endpoints are opt-in only. Cheapness must not make a preview
   // model the silent default for reading documents.
   const stable = visionModels.filter((option) => !option.experimental);

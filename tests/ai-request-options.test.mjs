@@ -26,7 +26,7 @@ test('allows OpenRouter model default reasoning when reasoningEnabled is true', 
 test('never sends the reasoning disable to an endpoint that mandates reasoning', () => {
   // Toggle off means the cheapest effort the endpoint accepts - never the provider
   // default (max), which would spend the output budget thinking before answering.
-  for (const model of ['anthropic/claude-opus-5.5', 'google/gemini-3.8-flash', 'x-ai/grok-4.7', 'z-ai/glm-5.3-flash', 'meta/muse-spark-1.3']) {
+  for (const model of ['anthropic/claude-opus-5.5', 'google/gemini-3.8-flash', 'google/gemini-4-hydrogen', 'z-ai/glm-5.3-flash', 'meta/muse-spark-1.3']) {
     assert.deepEqual(getAiProviderRequestOptions('openrouter', model), {
       reasoning: { effort: 'low' },
     });
@@ -72,7 +72,7 @@ test('the connection probe stays cheap for ordinary models', () => {
 test('the connection probe gives reasoning-mandatory models room to think', () => {
   // A 20-token budget would be spent thinking before a word is visible, so the
   // probe carries headroom and an explicit low effort instead of failing.
-  for (const model of ['anthropic/claude-opus-5.5', 'meta/muse-spark-1.3', 'z-ai/glm-5.3-flash', 'x-ai/grok-4.7', 'google/gemini-3.8-flash']) {
+  for (const model of ['anthropic/claude-opus-5.5', 'meta/muse-spark-1.3', 'z-ai/glm-5.3-flash', 'google/gemini-4-hydrogen', 'google/gemini-3.8-flash']) {
     const body = buildAiConnectionTestBody(model);
     assert.equal(body.model, model);
     assert.deepEqual(body.reasoning, { effort: 'low' });
