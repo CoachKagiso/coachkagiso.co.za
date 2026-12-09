@@ -89,5 +89,9 @@ export function buildAiConnectionTestBody(model: string): Record<string, unknown
     };
   }
 
-  return { ...base, max_tokens: 20, temperature: 0 };
+  return {
+    ...base,
+    max_tokens: 20,
+    ...(model === 'openai/gpt-6.2-sol' ? {} : { temperature: 0 }),
+  };
 }

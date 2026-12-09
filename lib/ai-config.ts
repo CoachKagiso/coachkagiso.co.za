@@ -109,6 +109,8 @@ export function buildAiRequestBody(
   // `provider` is pulled out of the payload so exactly one provider key can survive the
   // spread, and it is always the merged one.
   const { provider: payloadProvider, ...rest } = payload;
+  // OpenRouter's GPT-6.2 Sol endpoint does not advertise temperature support.
+  if (runtime.model === 'openai/gpt-6.2-sol') delete rest.temperature;
   const provider = buildProviderPreferences(runtime.provider, options, payloadProvider);
   const needsReasoningHeadroom = typeof rest.max_tokens === 'number'
     && isReasoningActive(runtime.provider, runtime.model, runtime.reasoningEnabled);
