@@ -38,37 +38,19 @@ export const DEFAULT_OPENROUTER_SECONDARY_MODEL = 'deepseek/deepseek-v4.1-flash'
 // USD per million tokens. Base prices from OpenRouter's model catalog
 // (checked 2026-12-09); provider and context-length pricing can differ.
 export const OPENROUTER_MODEL_OPTIONS: AiModelOption[] = [
-  // Intelligence scores below follow the Artificial Analysis Intelligence Index v4.3.2 scale
-  // (10-eval composite; the leader now scores 58, so scores are not comparable 1:1 with the
-  // older 60s-scale figures quoted in the v4.1 comments).
-  // AA v4.3.2 max-effort 58 (top of scale); Opus 5 was 51 on v4.3 (63.1 on v4.1).
-  // 20% cheaper than Opus 5 ($4/$20 vs $5/$25). Adaptive-only thinking is
-  // mandatory on OpenRouter, so the disable is never sent - see migration guide.
-  { value: 'anthropic/claude-opus-5.5', label: 'anthropic/claude-opus-5.5', intelligence: 58, inputPrice: 4.0, outputPrice: 20.0, requiresReasoning: true, supportsVision: true },
-  { value: 'meta/muse-spark-1.3', label: 'meta/muse-spark-1.3', intelligence: 48, inputPrice: 1.25, outputPrice: 4.25, requiresReasoning: true, supportsVision: true }, // v4.1: 61
-  // AA v4.3 top open-weights score. Reasoning is opt-in (no flag needed).
-  // Single Xiaomi provider on OpenRouter - launch-week throughput was volatile,
-  // so treat availability as less proven than the price implies.
-  { value: 'xiaomi/mimo-v2.6-pro', label: 'xiaomi/mimo-v2.6-pro', intelligence: 46, inputPrice: 0.435, outputPrice: 0.87, supportsVision: true },
-  // First Haiku with adjustable effort, and by far the strongest option under $1/M.
-  // Thinking is adaptive but CAN be disabled, so it takes no requiresReasoning flag -
-  // the opposite of its Opus 5.5 sibling, which rejects the disable outright.
-  // Note the 5x price step once a prompt passes 100k tokens ($0.50/$2.50).
-  { value: 'anthropic/claude-haiku-5.5', label: 'anthropic/claude-haiku-5.5', intelligence: 43, inputPrice: 0.10, outputPrice: 0.50, supportsVision: true },
-  // Like its full-size sibling, the Flash variant uses forced thinking - Z.ai
-  // rejects `thinking.type: 'disabled'` for both, which surfaces on OpenRouter
-  // as a rejected `reasoning: { effort: 'none' }`.
-  { value: 'z-ai/glm-5.3-flash', label: 'z-ai/glm-5.3-flash', intelligence: 42, inputPrice: 0.042, outputPrice: 0.184, requiresReasoning: true, supportsVision: true }, // v4.1: 59.5
-  { value: 'google/gemini-3.8-flash', label: 'google/gemini-3.8-flash', intelligence: 41.2, inputPrice: 0.825, outputPrice: 4.125, requiresReasoning: true, supportsVision: true },
-  // Production successor to both retired DeepSeek endpoints (legacy aliases
-  // route to it): native vision input plus optional thinking (low/high/max),
-  // so reasoning stays switchable and no flag is needed.
-  { value: 'deepseek/deepseek-v4.1-flash', label: 'deepseek/deepseek-v4.1-flash', intelligence: 39.5, inputPrice: 0.0019, outputPrice: 0.50, supportsVision: true },
-  // Reasoning is opt-in via the `reasoning enabled` boolean.
-  { value: 'xiaomi/mimo-v2.6-flash', label: 'xiaomi/mimo-v2.6-flash', intelligence: 38, inputPrice: 0.14, outputPrice: 0.28, supportsVision: true },
-  { value: 'deepseek/deepseek-v4.1-flash-1017', label: 'deepseek/deepseek-v4.1-flash-1017', inputPrice: 0.0019, outputPrice: 0.33, supportsVision: true, trial: true },
-  { value: 'openai/gpt-6.2-sol', label: 'openai/gpt-6.2-sol', inputPrice: 2, outputPrice: 10, supportsVision: true, trial: true },
-  { value: 'google/gemini-4-hydrogen', label: 'google/gemini-4-hydrogen', inputPrice: 1.5, outputPrice: 7.5, supportsVision: true, requiresReasoning: true, trial: true },
+  // Artificial Analysis Intelligence Index v5.0.2, highest published effort.
+  // Leave models without a verified score on this scale unscored.
+  { value: 'anthropic/claude-opus-5.5', label: 'anthropic/claude-opus-5.5', intelligence: 59, inputPrice: 4.0, outputPrice: 20.0, requiresReasoning: true, supportsVision: true },
+  { value: 'openai/gpt-6.2-sol', label: 'openai/gpt-6.2-sol', intelligence: 57, inputPrice: 2, outputPrice: 10, supportsVision: true, trial: true },
+  { value: 'google/gemini-4-hydrogen', label: 'google/gemini-4-hydrogen', intelligence: 54, inputPrice: 1.5, outputPrice: 7.5, supportsVision: true, requiresReasoning: true, trial: true },
+  { value: 'anthropic/claude-haiku-5.5', label: 'anthropic/claude-haiku-5.5', intelligence: 37, inputPrice: 0.10, outputPrice: 0.50, supportsVision: true },
+  { value: 'deepseek/deepseek-v4.1-flash-1017', label: 'deepseek/deepseek-v4.1-flash-1017', intelligence: 32, inputPrice: 0.0019, outputPrice: 0.33, supportsVision: true, trial: true },
+  { value: 'xiaomi/mimo-v2.6-pro', label: 'xiaomi/mimo-v2.6-pro', intelligence: 30, inputPrice: 0.435, outputPrice: 0.87, supportsVision: true },
+  { value: 'z-ai/glm-5.3-flash', label: 'z-ai/glm-5.3-flash', intelligence: 28, inputPrice: 0.042, outputPrice: 0.184, requiresReasoning: true, supportsVision: true },
+  { value: 'xiaomi/mimo-v2.6-flash', label: 'xiaomi/mimo-v2.6-flash', intelligence: 27, inputPrice: 0.14, outputPrice: 0.28, supportsVision: true },
+  { value: 'meta/muse-spark-1.3', label: 'meta/muse-spark-1.3', inputPrice: 1.25, outputPrice: 4.25, requiresReasoning: true, supportsVision: true },
+  { value: 'google/gemini-3.8-flash', label: 'google/gemini-3.8-flash', inputPrice: 0.825, outputPrice: 4.125, requiresReasoning: true, supportsVision: true },
+  { value: 'deepseek/deepseek-v4.1-flash', label: 'deepseek/deepseek-v4.1-flash', inputPrice: 0.0019, outputPrice: 0.50, supportsVision: true },
 ];
 
 const openRouterModelValues = new Set(OPENROUTER_MODEL_OPTIONS.map((option) => option.value));
