@@ -5,7 +5,13 @@ import {
   DEFAULT_OPENROUTER_PRIMARY_MODEL,
   DEFAULT_OPENROUTER_SECONDARY_MODEL,
   OPENROUTER_MODEL_OPTIONS,
+  normalizeOpenRouterModel,
 } from '../lib/ai-models.ts';
+
+test('saved Opus selections resolve to Neon after Opus is retired', () => {
+  assert.equal(OPENROUTER_MODEL_OPTIONS.some(({ value }) => value === 'anthropic/claude-opus-5.5'), false);
+  assert.equal(normalizeOpenRouterModel('anthropic/claude-opus-5.5', DEFAULT_OPENROUTER_PRIMARY_MODEL), 'google/gemini-4-neon');
+});
 
 test('OpenRouter starts with DeepSeek selected - cheap, vision-capable, switchable reasoning', () => {
   assert.equal(DEFAULT_OPENROUTER_PRIMARY_MODEL, 'deepseek/deepseek-v4.1-flash');

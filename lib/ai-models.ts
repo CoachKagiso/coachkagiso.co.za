@@ -40,8 +40,7 @@ export const DEFAULT_OPENROUTER_SECONDARY_MODEL = 'deepseek/deepseek-v4.1-flash'
 export const OPENROUTER_MODEL_OPTIONS: AiModelOption[] = [
   // Artificial Analysis Intelligence Index v5.0.2, highest published effort.
   // Leave models without a verified score on this scale unscored.
-  { value: 'google/gemini-4-neon', label: 'google/gemini-4-neon', intelligence: 62, inputPrice: 3, outputPrice: 15, supportsVision: true, requiresReasoning: true, trial: true },
-  { value: 'anthropic/claude-opus-5.5', label: 'anthropic/claude-opus-5.5', intelligence: 59, inputPrice: 4.0, outputPrice: 20.0, requiresReasoning: true, supportsVision: true },
+  { value: 'google/gemini-4-neon', label: 'google/gemini-4-neon', intelligence: 62, inputPrice: 3, outputPrice: 15, supportsVision: true, requiresReasoning: true },
   { value: 'openai/gpt-6.2-sol', label: 'openai/gpt-6.2-sol', intelligence: 57, inputPrice: 2, outputPrice: 10, supportsVision: true, trial: true },
   { value: 'google/gemini-4-hydrogen', label: 'google/gemini-4-hydrogen', intelligence: 54, inputPrice: 1.5, outputPrice: 7.5, supportsVision: true, requiresReasoning: true, trial: true },
   { value: 'minimax/minimax-m4', label: 'minimax/minimax-m4', intelligence: 47, inputPrice: 0.80, outputPrice: 3.10, supportsVision: true, requiresReasoning: true },
@@ -62,6 +61,7 @@ export function isOpenRouterProductionModel(value: unknown): value is string {
 }
 
 export function normalizeOpenRouterModel(value: unknown, fallback: string) {
+  if (value === 'anthropic/claude-opus-5.5') return 'google/gemini-4-neon';
   return isOpenRouterProductionModel(value) ? value : fallback;
 }
 
