@@ -32,8 +32,8 @@ export type AiModelOption = {
 };
 
 export const ZAI_TEST_MODEL = 'glm-5.2';
-export const DEFAULT_OPENROUTER_PRIMARY_MODEL = 'deepseek/deepseek-v4.1-flash';
-export const DEFAULT_OPENROUTER_SECONDARY_MODEL = 'deepseek/deepseek-v4.1-flash';
+export const DEFAULT_OPENROUTER_PRIMARY_MODEL = 'deepseek/deepseek-v4.1-flash-1017';
+export const DEFAULT_OPENROUTER_SECONDARY_MODEL = DEFAULT_OPENROUTER_PRIMARY_MODEL;
 
 // USD per million tokens. Base prices from OpenRouter's model catalog
 // (checked 2026-12-09); provider and context-length pricing can differ.
@@ -46,12 +46,11 @@ export const OPENROUTER_MODEL_OPTIONS: AiModelOption[] = [
   { value: 'minimax/minimax-m4', label: 'minimax/minimax-m4', intelligence: 47, inputPrice: 0.80, outputPrice: 3.10, supportsVision: true, requiresReasoning: true },
   { value: 'meta/muse-ember-1.1:free', label: 'meta/muse-ember-1.1:free', intelligence: 41, inputPrice: 0, outputPrice: 0, supportsVision: true, requiresReasoning: true, trial: true },
   { value: 'anthropic/claude-haiku-5.5', label: 'anthropic/claude-haiku-5.5', intelligence: 37, inputPrice: 0.10, outputPrice: 0.50, supportsVision: true },
-  { value: 'deepseek/deepseek-v4.1-flash-1017', label: 'deepseek/deepseek-v4.1-flash-1017', intelligence: 32, inputPrice: 0.0019, outputPrice: 0.33, supportsVision: true, trial: true },
+  { value: 'deepseek/deepseek-v4.1-flash-1017', label: 'deepseek/deepseek-v4.1-flash-1017', intelligence: 32, inputPrice: 0.045, outputPrice: 0.25, supportsVision: true },
+  { value: 'google/gemini-3.8-flash', label: 'google/gemini-3.8-flash', intelligence: 31, inputPrice: 0.825, outputPrice: 4.125, requiresReasoning: true, supportsVision: true },
   { value: 'xiaomi/mimo-v2.6-pro', label: 'xiaomi/mimo-v2.6-pro', intelligence: 30, inputPrice: 0.435, outputPrice: 0.87, supportsVision: true },
   { value: 'z-ai/glm-5.3-flash', label: 'z-ai/glm-5.3-flash', intelligence: 28, inputPrice: 0.042, outputPrice: 0.184, requiresReasoning: true, supportsVision: true },
   { value: 'xiaomi/mimo-v2.6-flash', label: 'xiaomi/mimo-v2.6-flash', intelligence: 27, inputPrice: 0.14, outputPrice: 0.28, supportsVision: true },
-  { value: 'google/gemini-3.8-flash', label: 'google/gemini-3.8-flash', inputPrice: 0.825, outputPrice: 4.125, requiresReasoning: true, supportsVision: true },
-  { value: 'deepseek/deepseek-v4.1-flash', label: 'deepseek/deepseek-v4.1-flash', inputPrice: 0.0019, outputPrice: 0.50, supportsVision: true },
 ];
 
 const openRouterModelValues = new Set(OPENROUTER_MODEL_OPTIONS.map((option) => option.value));
@@ -61,6 +60,7 @@ export function isOpenRouterProductionModel(value: unknown): value is string {
 }
 
 export function normalizeOpenRouterModel(value: unknown, fallback: string) {
+  if (value === 'deepseek/deepseek-v4.1-flash') return 'deepseek/deepseek-v4.1-flash-1017';
   if (value === 'anthropic/claude-opus-5.5') return 'google/gemini-4-neon';
   return isOpenRouterProductionModel(value) ? value : fallback;
 }

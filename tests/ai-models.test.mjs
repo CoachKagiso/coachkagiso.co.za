@@ -14,8 +14,10 @@ test('saved Opus selections resolve to Neon after Opus is retired', () => {
 });
 
 test('OpenRouter starts with DeepSeek selected - cheap, vision-capable, switchable reasoning', () => {
-  assert.equal(DEFAULT_OPENROUTER_PRIMARY_MODEL, 'deepseek/deepseek-v4.1-flash');
-  assert.equal(DEFAULT_OPENROUTER_SECONDARY_MODEL, 'deepseek/deepseek-v4.1-flash');
+  assert.equal(DEFAULT_OPENROUTER_PRIMARY_MODEL, 'deepseek/deepseek-v4.1-flash-1017');
+  assert.equal(DEFAULT_OPENROUTER_SECONDARY_MODEL, 'deepseek/deepseek-v4.1-flash-1017');
+  assert.equal(normalizeOpenRouterModel('deepseek/deepseek-v4.1-flash', 'fallback'), DEFAULT_OPENROUTER_PRIMARY_MODEL);
+  assert.equal(OPENROUTER_MODEL_OPTIONS.some(({ value }) => value === 'deepseek/deepseek-v4.1-flash'), false);
 });
 
 test('both defaults name a model the picker actually offers', () => {
