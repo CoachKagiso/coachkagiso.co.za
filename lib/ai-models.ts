@@ -49,8 +49,6 @@ export const OPENROUTER_MODEL_OPTIONS: AiModelOption[] = [
   { value: 'deepseek/deepseek-v4.1-flash-1017', label: 'deepseek/deepseek-v4.1-flash-1017', intelligence: 32, inputPrice: 0.045, outputPrice: 0.25, supportsVision: true },
   { value: 'google/gemini-3.8-flash', label: 'google/gemini-3.8-flash', intelligence: 31, inputPrice: 0.825, outputPrice: 4.125, requiresReasoning: true, supportsVision: true },
   { value: 'xiaomi/mimo-v2.6-pro', label: 'xiaomi/mimo-v2.6-pro', intelligence: 30, inputPrice: 0.435, outputPrice: 0.87, supportsVision: true },
-  { value: 'z-ai/glm-5.3-flash', label: 'z-ai/glm-5.3-flash', intelligence: 28, inputPrice: 0.042, outputPrice: 0.184, requiresReasoning: true, supportsVision: true },
-  { value: 'xiaomi/mimo-v2.6-flash', label: 'xiaomi/mimo-v2.6-flash', intelligence: 27, inputPrice: 0.14, outputPrice: 0.28, supportsVision: true },
 ];
 
 const openRouterModelValues = new Set(OPENROUTER_MODEL_OPTIONS.map((option) => option.value));
@@ -60,7 +58,9 @@ export function isOpenRouterProductionModel(value: unknown): value is string {
 }
 
 export function normalizeOpenRouterModel(value: unknown, fallback: string) {
-  if (value === 'deepseek/deepseek-v4.1-flash') return 'deepseek/deepseek-v4.1-flash-1017';
+  if (value === 'deepseek/deepseek-v4.1-flash' || value === 'z-ai/glm-5.3-flash' || value === 'xiaomi/mimo-v2.6-flash') {
+    return 'deepseek/deepseek-v4.1-flash-1017';
+  }
   if (value === 'anthropic/claude-opus-5.5') return 'google/gemini-4-neon';
   return isOpenRouterProductionModel(value) ? value : fallback;
 }

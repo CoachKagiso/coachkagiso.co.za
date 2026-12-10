@@ -8,6 +8,13 @@ import {
   normalizeOpenRouterModel,
 } from '../lib/ai-models.ts';
 
+test('retired GLM and MiMo Flash selections resolve to DeepSeek 1017', () => {
+  for (const model of ['z-ai/glm-5.3-flash', 'xiaomi/mimo-v2.6-flash']) {
+    assert.equal(OPENROUTER_MODEL_OPTIONS.some(({ value }) => value === model), false);
+    assert.equal(normalizeOpenRouterModel(model, 'fallback'), 'deepseek/deepseek-v4.1-flash-1017');
+  }
+});
+
 test('saved Opus selections resolve to Neon after Opus is retired', () => {
   assert.equal(OPENROUTER_MODEL_OPTIONS.some(({ value }) => value === 'anthropic/claude-opus-5.5'), false);
   assert.equal(normalizeOpenRouterModel('anthropic/claude-opus-5.5', DEFAULT_OPENROUTER_PRIMARY_MODEL), 'google/gemini-4-neon');
