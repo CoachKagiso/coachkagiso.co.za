@@ -40,15 +40,17 @@ export const DEFAULT_OPENROUTER_SECONDARY_MODEL = 'deepseek/deepseek-v4.1-flash'
 export const OPENROUTER_MODEL_OPTIONS: AiModelOption[] = [
   // Artificial Analysis Intelligence Index v5.0.2, highest published effort.
   // Leave models without a verified score on this scale unscored.
+  { value: 'google/gemini-4-neon', label: 'google/gemini-4-neon', intelligence: 62, inputPrice: 3, outputPrice: 15, supportsVision: true, requiresReasoning: true, trial: true },
   { value: 'anthropic/claude-opus-5.5', label: 'anthropic/claude-opus-5.5', intelligence: 59, inputPrice: 4.0, outputPrice: 20.0, requiresReasoning: true, supportsVision: true },
   { value: 'openai/gpt-6.2-sol', label: 'openai/gpt-6.2-sol', intelligence: 57, inputPrice: 2, outputPrice: 10, supportsVision: true, trial: true },
   { value: 'google/gemini-4-hydrogen', label: 'google/gemini-4-hydrogen', intelligence: 54, inputPrice: 1.5, outputPrice: 7.5, supportsVision: true, requiresReasoning: true, trial: true },
+  { value: 'minimax/minimax-m4', label: 'minimax/minimax-m4', intelligence: 47, inputPrice: 0.80, outputPrice: 3.10, supportsVision: true, requiresReasoning: true },
+  { value: 'meta/muse-ember-1.1:free', label: 'meta/muse-ember-1.1:free', intelligence: 41, inputPrice: 0, outputPrice: 0, supportsVision: true, requiresReasoning: true, trial: true },
   { value: 'anthropic/claude-haiku-5.5', label: 'anthropic/claude-haiku-5.5', intelligence: 37, inputPrice: 0.10, outputPrice: 0.50, supportsVision: true },
   { value: 'deepseek/deepseek-v4.1-flash-1017', label: 'deepseek/deepseek-v4.1-flash-1017', intelligence: 32, inputPrice: 0.0019, outputPrice: 0.33, supportsVision: true, trial: true },
   { value: 'xiaomi/mimo-v2.6-pro', label: 'xiaomi/mimo-v2.6-pro', intelligence: 30, inputPrice: 0.435, outputPrice: 0.87, supportsVision: true },
   { value: 'z-ai/glm-5.3-flash', label: 'z-ai/glm-5.3-flash', intelligence: 28, inputPrice: 0.042, outputPrice: 0.184, requiresReasoning: true, supportsVision: true },
   { value: 'xiaomi/mimo-v2.6-flash', label: 'xiaomi/mimo-v2.6-flash', intelligence: 27, inputPrice: 0.14, outputPrice: 0.28, supportsVision: true },
-  { value: 'meta/muse-spark-1.3', label: 'meta/muse-spark-1.3', inputPrice: 1.25, outputPrice: 4.25, requiresReasoning: true, supportsVision: true },
   { value: 'google/gemini-3.8-flash', label: 'google/gemini-3.8-flash', inputPrice: 0.825, outputPrice: 4.125, requiresReasoning: true, supportsVision: true },
   { value: 'deepseek/deepseek-v4.1-flash', label: 'deepseek/deepseek-v4.1-flash', inputPrice: 0.0019, outputPrice: 0.50, supportsVision: true },
 ];
